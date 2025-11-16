@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weekly Schedule — Timetable</title>
+  <style>
+    :root{
+      --bg:#fff;
+      --accent1:#f8f0ff;
+      --accent2:#fff6f8;
+      --accent3:#f6fff7;
+      --time-bg:#c9f0ec;
+      --pill-height:44px;
+      --gap:14px;
+      --card-radius:28px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:#faf9fb;
+      padding:28px;
+      color:#222;
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      background:var(--bg);
+      padding:26px;
+      border-radius:10px;
+      box-shadow:0 6px 20px rgba(20,20,40,0.06);
+    }
+
+    .title{
+      text-align:center;
+      font-family: "Georgia", serif;
+      font-size:44px;
+      margin-bottom:22px;
+    }
+
+    
+    .timetable{
+      display:grid;
+      grid-template-columns: 120px repeat(5, 1fr);
+      grid-auto-rows: min-content;
+      gap: var(--gap);
+      align-items:start;
+      padding:6px;
+    }
+
+    
+    .time-col {
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+      padding-top:6px;
+    }
+    .time {
+      height: var(--pill-height);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: var(--time-bg);
+      border-radius: 999px;
+      font-weight:700;
+      color:#08323a;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.03);
+    }
+
+    
+    .day-header {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:44px;
+      border-radius:22px;
+      font-weight:700;
+      color:#111;
+      padding:6px 12px;
+      box-shadow:0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    
+    .monday{ background:#ffd3e7; }
+    .tuesday{ background:#fff1b8; }
+    .wednesday{ background:#f6dffb; }
+    .thursday{ background:#fff7c6; }
+    .friday{ background:#ffdff7; }
+
+    
+    .day-col {
+      display:flex;
+      flex-direction:column;
+      gap:var(--gap);
+      padding-top:6px;
+    }
+
+    .pill {
+      height: var(--pill-height);
+      border-radius:999px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#1b1b1b;
+      font-weight:600;
+      box-shadow: inset 0 -3px 0 rgba(0,0,0,0.04);
+    }
+
+    
+    .p1{ background:#ffd7f0; }
+    .p2{ background:#ffeecf; }
+    .p3{ background:#e6ffe9; }
+    .p4{ background:#eaf7ff; }
+
+   
+    .note {
+      grid-column: 1 / -1;
+      margin-top:12px;
+      height:36px;
+      border-radius:8px;
+      background:#d8f3ee;
+      display:flex;
+      align-items:center;
+      padding:0 12px;
+      color:#0b4b45;
+      font-weight:600;
+    }
+
+    
+    @media (max-width: 920px){
+      .timetable { grid-template-columns: 100px repeat(2, 1fr); }
+      
+      .day-header, .day-col { font-size:14px; }
+    }
+
+    
+    @media (max-width:520px){
+      .container{ padding:14px; }
+      .timetable{ grid-template-columns: 1fr; }
+      .time-col{ flex-direction:row; flex-wrap:wrap; gap:8px; }
+      .time{ min-width:72px; height:36px; border-radius:18px; font-size:13px; }
+      .day-header{ text-align:center; }
+      .day-col{ flex-direction:column; }
+      .pill{ height:40px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">Weekly schedule</div>
+
+    <div class="timetable">
+      
+      <div class="time-col" aria-hidden="true">
+        <div class="time">08:00</div>
+        <div class="time">09:00</div>
+        <div class="time">10:00</div>
+        <div class="time">11:00</div>
+        <div class="time">12:00</div>
+        <div class="time">13:00</div>
+        <div class="time">14:00</div>
+        <div class="time">15:00</div>
+        <div class="time">16:00</div>
+      </div>
+
+     
+      <div>
+        <div class="day-header monday">Monday</div>
+        <div class="day-col">
+          <div class="pill p1">Math</div>
+          <div class="pill p2">Science</div>
+          <div class="pill p3">Language</div>
+          <div class="pill p4">PT</div>
+          <div class="pill p1">Art</div>
+          <div class="pill p2">History</div>
+          <div class="pill p3">Computer</div>
+          <div class="pill p4">Library</div>
+          <div class="pill p1">Revision</div>
+        </div>
+      </div>
+
+      
+      <div>
+        <div class="day-header tuesday">Tuesday</div>
+        <div class="day-col">
+          <div class="pill p2">English</div>
+          <div class="pill p3">Math</div>
+          <div class="pill p4">Science</div>
+          <div class="pill p1">Computer</div>
+          <div class="pill p2">Social</div>
+          <div class="pill p3">Hindi</div>
+          <div class="pill p4">Art</div>
+          <div class="pill p1">PT</div>
+          <div class="pill p2">Club</div>
+        </div>
+      </div>
+
+     
+      <div>
+        <div class="day-header wednesday">Wednesday</div>
+        <div class="day-col">
+          <div class="pill p3">Science</div>
+          <div class="pill p4">Math</div>
+          <div class="pill p1">Language</div>
+          <div class="pill p2">Library</div>
+          <div class="pill p3">Computer</div>
+          <div class="pill p4">Art</div>
+          <div class="pill p1">Social</div>
+          <div class="pill p2">Revision</div>
+          <div class="pill p3">PT</div>
+        </div>
+      </div>
+
+     
+      <div>
+        <div class="day-header thursday">Thursday</div>
+        <div class="day-col">
+          <div class="pill p4">Math</div>
+          <div class="pill p1">English</div>
+          <div class="pill p2">Science</div>
+          <div class="pill p3">Hindi</div>
+          <div class="pill p4">Computer</div>
+          <div class="pill p1">PT</div>
+          <div class="pill p2">Art</div>
+          <div class="pill p3">Library</div>
+          <div class="pill p4">Revision</div>
+        </div>
+      </div>
+
+     
+      <div>
+        <div class="day-header friday">Friday</div>
+        <div class="day-col">
+          <div class="pill p1">Assembly</div>
+          <div class="pill p2">Math</div>
+          <div class="pill p3">Language</div>
+          <div class="pill p4">Science</div>
+          <div class="pill p1">Computer</div>
+          <div class="pill p2">Social</div>
+          <div class="pill p3">Art</div>
+          <div class="pill p4">PT</div>
+          <div class="pill p1">Notes</div>
+        </div>
+      </div>
+
+      
+      <div class="note">Note: Exam Timetable.</div>
+    </div>
+  </div>
+</body>
+</html>
